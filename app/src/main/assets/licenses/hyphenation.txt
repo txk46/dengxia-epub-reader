@@ -1,0 +1,2 @@
+英文断词表 hyph-en-us 来自 hyphenation/tex-hyphen 项目(原作者 Gerard D.C. Kuiken、Donald Knuth、Frank Liang)。
+Copying and distribution of this file, with or without modification, are permitted in any medium without royalty provided the copyright notice and this notice are preserved.

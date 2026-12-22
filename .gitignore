@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+*.apk
+签名密钥/
+.kotlin/
+.DS_Store

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>灯下 使用说明</title>
+<style>
+@font-face{font-family:hei;src:url("../app/src/main/assets/fonts/NotoSansSC.ttf");font-weight:100 900}
+@page{size:A4;margin:0}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{width:210mm;height:297mm;padding:15mm 17mm 12mm;font:400 9.7pt/1.62 hei;color:#1a1a1a;background:#fff;overflow:hidden}
+header{display:flex;align-items:center;gap:5mm;padding-bottom:5mm;border-bottom:.35mm solid #1a1a1a}
+header svg{width:17mm;height:17mm;border-radius:3.4mm;flex:none}
+h1{font-size:21pt;font-weight:700;line-height:1.2}
+header p{color:#666;font-size:9.4pt}
+h2{font-size:12pt;font-weight:700;margin:5.2mm 0 1.6mm}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 9mm}
+ol,ul{padding-left:4.6mm}
+li{margin:.7mm 0}
+li::marker{color:#888}
+table{width:100%;border-collapse:collapse}
+td{padding:1.25mm 0;border-bottom:.2mm solid #e2e2de;vertical-align:top}
+td:first-child{width:33mm;font-weight:600;white-space:nowrap}
+tr:first-child td{border-top:.2mm solid #e2e2de}
+b{font-weight:600}
+.note{color:#666;font-size:8.9pt;margin-top:1.4mm}
+</style>
+<header>
+<svg viewBox="18 18 72 72"><rect x="18" y="18" width="72" height="72" fill="#1A1A1A"/><path d="M45.4,44.8 L62.6,44.8 L77.4,67 C68.976,64.4 60.552,65.6 54,70.2 C47.448,65.6 39.024,64.4 30.6,67 Z" fill="#57554F"/><g fill="#FAFAF7"><path d="M53,24 h2 v9 h-2 z"/><path d="M42.4,43 C42.4,36.4 47.4,32 54,32 C60.6,32 65.6,36.4 65.6,43 Z"/><path d="M50.4,44.8 h7.2 a3.6,3.6 0 0 1 -7.2,0 z"/><path d="M29.4,69.4 C38.256,66.8 47.112,68 53.1,72.8 L53.1,83 C47.112,78.2 38.256,77 29.4,79.6 Z"/><path d="M78.6,69.4 C69.744,66.8 60.888,68 54.9,72.8 L54.9,83 C60.888,78.2 69.744,77 78.6,79.6 Z"/></g></svg>
+<div><h1>灯下</h1><p>给当贝 D5X Pro 投影仪写的 EPUB 阅读器，装好以后只用遥控器就能操作</p></div>
+</header>
+
+<div class="two">
+<section>
+<h2>安装和更新</h2>
+<ol>
+<li>把安装包拷到 U 盘或移动硬盘的最外层，插到投影仪上。</li>
+<li>用投影仪的文件管理打开它，选中安装包安装。提示「未知来源」时选允许。</li>
+</ol>
+<p class="note">更新时直接覆盖安装，书和进度都会保留。不要先卸载，卸载会把书和记录一起删掉。</p>
+</section>
+<section>
+<h2>把书放进来</h2>
+<ul>
+<li><b>无线传书</b>：书架右上角选「传书」，手机扫码，或在电脑浏览器里输入屏幕上的网址。要和投影仪连同一个无线网。</li>
+<li><b>U 盘</b>：书架右上角选「设置」，再选「从 U 盘导入」。</li>
+</ul>
+<p class="note">Mac 上可以把书或整个文件夹直接拖进网页。苹果图书里的 EPUB 是文件夹，会自动打包。</p>
+</section>
+</div>
+
+<h2>看书时的遥控器</h2>
+<table>
+<tr><td>右键、下键</td><td>下一页。按住右键连续快翻，松手停下</td></tr>
+<tr><td>左键、上键</td><td>上一页。上下键可以改成跳章节或调字号</td></tr>
+<tr><td>确定键</td><td>打开菜单。这一页有注释时，再按一次确定就能看注释</td></tr>
+<tr><td>长按确定键</td><td>选句划线，可以写批注</td></tr>
+<tr><td>菜单键</td><td>直接打开「版式」。没反应的话，按确定键再选「版式」</td></tr>
+<tr><td>返回键</td><td>关闭菜单，或回到书架。读到哪里会自动记住</td></tr>
+<tr><td>音量键</td><td>默认调音量，可以改成翻页</td></tr>
+</table>
+
+<h2>常用功能在哪里</h2>
+<table>
+<tr><td>版式</td><td>字号、行距、页边距、单页或双页、字体、粗细、段落、翻页动画</td></tr>
+<tr><td>配色</td><td>六套配色、屏幕调暗、暖色，以及按时间自动切换日夜配色</td></tr>
+<tr><td>进度、目录、搜索</td><td>跳到任意位置。跳走以后，菜单最左边会出现「回到原处」</td></tr>
+<tr><td>自动翻页</td><td>按每页字数自动翻。确定键暂停，上下键调快慢，返回键结束</td></tr>
+<tr><td>更多</td><td>定时休息（到点黑屏，投影仪可以自己休眠）、阅读统计、上下键和音量键的作用、打开应用直接续读</td></tr>
+</table>
+
+<div class="two">
+<section>
+<h2>备份</h2>
+<p>打开「传书」，在网页最下面选「下载备份」。里面有进度、书签、划线、统计和设置，不包含书。换机器时先恢复备份，再把书传上去，会自动接上。</p>
+</section>
+<section>
+<h2>不支持的和出问题时</h2>
+<ul>
+<li>加密（DRM）的书打不开，竖排的书按横排显示。</li>
+<li>固定版式的图文书，文字会显示得比较零散。</li>
+<li>出了问题，在传书网页下载「诊断日志」，里面没有书的内容。</li>
+</ul>
+</section>
+</div>
+</html>
