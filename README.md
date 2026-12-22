@@ -4,7 +4,9 @@
 
 给当贝 D5X Pro 投影仪（安卓 9）写的 EPUB 阅读器，装好以后只用遥控器就能操作。
 
-当前版本 **1.0**。怎么安装、按哪个键，见 [使用说明.pdf](使用说明.pdf)。
+当前版本 **1.0**：[下载安装包](https://github.com/txk46/dengxia-epub-reader/releases/latest)。怎么安装、按哪个键，见 [使用说明.pdf](使用说明.pdf)。
+
+个人作品，和当贝公司无关。只在这款投影仪和两台安卓模拟器（安卓 9、Android TV 14）上测过，别的设备不保证能用。
 
 ## 能做什么
 
@@ -47,7 +49,9 @@ echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
 | `app/` | 安卓部分：书架、阅读界面、传书 |
 | `tools/` | 生成内置指南、拼音表、测试样书的脚本，说明书的源文件 |
 
-## 用到的组件
+## 许可
+
+代码按 [MIT 许可](LICENSE) 开源，可以自由使用、修改和分发，保留版权声明就行。用到的组件各按自己的许可：
 
 | 组件 | 许可 |
 | --- | --- |
@@ -55,6 +59,6 @@ echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
 | ZXing 3.5.4（二维码） | Apache-2.0 |
 | 英文断词表 hyph-en-us | 保留版权声明即可使用 |
 
-许可全文在 `app/src/main/assets/licenses/`。
+组件的许可全文在 `app/src/main/assets/licenses/`。
 
 同一台投影仪上的另外两个应用：[展卷](https://github.com/txk46/zhanjuan-pdf-reader)（PDF）、[对白](https://github.com/txk46/duibai-video-player)（视频）。
