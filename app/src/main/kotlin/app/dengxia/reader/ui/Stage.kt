@@ -84,8 +84,9 @@ class Stage(ctx: Context) : View(ctx) {
     private val anims = ArrayList<Anim>()
     var s = 1f; private set
     var W = 1920f; private set
-    private var ready = false
-    private var pendingReady: (() -> Unit)? = null
+    private var sized = false; private var ready = false
+    /** 画面铺好以前交代的事，按先后排队。只留最后一件的话，应用被系统结束后再打开时，书架会建不起来，一片空白。 */
+    private val waiting = ArrayList<() -> Unit>()
     var onEmpty: (() -> Unit)? = null
 
     init { isFocusable = true; isFocusableInTouchMode = true; keepScreenOn = true; defaultFocusHighlightEnabled = false }
@@ -94,12 +95,12 @@ class Stage(ctx: Context) : View(ctx) {
     fun find(f: (Layer) -> Boolean): Layer? = layers.lastOrNull { !it.closing && f(it) }
     val depth get() = layers.count { !it.closing }
 
-    fun whenReady(f: () -> Unit) { if (ready) f() else pendingReady = f }
+    fun whenReady(f: () -> Unit) { if (ready) f() else waiting.add(f) }
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
         if (w <= 0 || h <= 0) return
         s = h / 1080f; W = w / s
-        if (!ready) { ready = true; pendingReady?.let { f -> App.main.post { f() } }; pendingReady = null } else for (l in layers) l.onTheme()
+        if (!sized) { sized = true; App.main.post { ready = true; val l = waiting.toList(); waiting.clear(); for (f in l) f() } } else for (l in layers) l.onTheme()
     }
 
     fun push(l: Layer, animate: Boolean = true) {

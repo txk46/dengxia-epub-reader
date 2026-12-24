@@ -1,10 +1,12 @@
 package app.dengxia.reader.shelf
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Canvas
 import android.os.Build
 import android.os.Environment
+import android.os.storage.StorageManager
 import app.dengxia.core.epub.BookException
 import app.dengxia.reader.App
 import app.dengxia.reader.Logs
@@ -35,9 +37,9 @@ class UsbLayer(stage: Stage) : Layer(stage) {
     private fun roots(): List<Pair<File, String>> {
         val l = ArrayList<Pair<File, String>>(); val inner = Environment.getExternalStorageDirectory()
         fun add(f: File, n: String) { if (f.isDirectory && f.canRead() && l.none { it.first.path == f.path } && (f.list()?.isNotEmpty() == true)) l.add(f to n) }
+        // 直接问系统有哪些盘。别用 getExternalFilesDirs：这么一问，系统会在每个盘上建一个空的 Android/data/…
+        try { (App.ctx.getSystemService(Context.STORAGE_SERVICE) as StorageManager).storageVolumes.forEach { v -> v.uuid?.let { add(File("/storage/$it"), "U 盘") } } } catch (_: Exception) {}
         for (base in listOf("/storage", "/mnt/media_rw", "/mnt/usb_storage", "/mnt/usb", "/mnt/usbhost")) File(base).listFiles()?.forEach { if (it.name !in setOf("emulated", "self", "sdcard0", "enterprise")) add(it, "U 盘") }
-        // 有的系统不让列 /storage,从应用自己的外部目录反推 U 盘的位置
-        App.ctx.getExternalFilesDirs(null).filterNotNull().forEach { d -> val r = File(d.path.substringBefore("/Android/data")); if (r.path != inner.path) add(r, "U 盘") }
         try { File("/proc/mounts").forEachLine { x -> val p = x.split(' ').getOrNull(1) ?: return@forEachLine; if ((p.startsWith("/storage/") || p.startsWith("/mnt/usb")) && "emulated" !in p && "self" !in p) add(File(p), "U 盘") } } catch (_: Exception) {}
         add(inner, "机身"); return l
     }

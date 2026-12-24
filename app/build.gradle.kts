@@ -15,8 +15,8 @@ android {
         applicationId = "app.dengxia.reader"
         minSdk = 26
         targetSdk = 29          // 保持 29:安卓 10 以上仍能直接读 U 盘里的文件
-        versionCode = 3
-        versionName = "1.0"
+        versionCode = 4
+        versionName = "1.0.1"
     }
     signingConfigs {
         if (keys.containsKey("storePassword")) create("release") {

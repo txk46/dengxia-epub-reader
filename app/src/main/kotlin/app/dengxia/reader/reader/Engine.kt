@@ -441,7 +441,9 @@ class Engine(val row: BookRow, private val host: Host) {
 
     fun lowMemory() { if (opened) job { images.clear() }; next = null; prev = null; synchronized(pool) { pool.clear() } }
 
+    /** 退得快的时候，退场动画还没完、整个界面又要关，会叫两次。 */
     fun close() {
+        if (closed) return
         closed = true; gen++; stopSearch()
         exec.execute { try { if (opened) book.close() } catch (_: Throwable) {} }
         exec.shutdown(); counter.shutdownNow()

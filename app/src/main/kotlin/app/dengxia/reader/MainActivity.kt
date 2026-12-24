@@ -78,13 +78,16 @@ class MainActivity : Activity() {
 
     // ---------- 系统状态 ----------
 
+    /** 打开应用的同时按了键，主窗口也可能以为自己没有焦点。开头几秒看几次，没有就重新要。 */
+    private var front = false; private var tries = 0
+    private val focus = object : Runnable { override fun run() { if (!front || tries++ >= 3 || TextInput.shown || window.decorView.hasWindowFocus()) return; Logs.i("窗口没接到焦点，重新要一次"); Focus.again(window); App.main.postDelayed(this, 1500) } }
     @Suppress("DEPRECATION")
     private fun immersive() { window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or View.SYSTEM_UI_FLAG_LAYOUT_STABLE }
     override fun onWindowFocusChanged(f: Boolean) { super.onWindowFocusChanged(f); if (f) { immersive(); downs.clear(); cancelLong() } }
-    override fun onPause() { super.onPause(); if (::stage.isInitialized) stage.eachLayer { it.onPause() } }
-    override fun onResume() { super.onResume(); if (::stage.isInitialized) { if (Prefs.autoNight && Theme.refresh()) stage.themeChanged(); stage.eachLayer { it.onResume() } } }
+    override fun onPause() { super.onPause(); front = false; if (::stage.isInitialized) stage.eachLayer { it.onPause() } }
+    override fun onResume() { super.onResume(); front = true; tries = 0; App.main.removeCallbacks(focus); App.main.postDelayed(focus, 500); if (::stage.isInitialized) { if (Prefs.autoNight && Theme.refresh()) stage.themeChanged(); stage.eachLayer { it.onResume() } } }
     override fun onStop() { super.onStop(); Logs.i("进入后台") }
-    override fun onDestroy() { if (::stage.isInitialized) stage.eachLayer { it.onHide() }; super.onDestroy() }
+    override fun onDestroy() { TextInput.close(); if (::stage.isInitialized) stage.eachLayer { it.onHide() }; super.onDestroy() }
     override fun onConfigurationChanged(c: Configuration) { super.onConfigurationChanged(c) }
     override fun onTrimMemory(level: Int) { super.onTrimMemory(level); if (level >= TRIM_MEMORY_RUNNING_LOW && ::stage.isInitialized) { Logs.i("系统提示内存紧张 $level"); (stage.find { it is ReaderLayer } as ReaderLayer?)?.engine?.lowMemory(); if (level >= TRIM_MEMORY_BACKGROUND || level == TRIM_MEMORY_RUNNING_CRITICAL) Covers.trim() } }
 
@@ -119,6 +122,7 @@ class MainActivity : Activity() {
     }
 
     override fun dispatchKeyEvent(ev: KeyEvent): Boolean {
+        if (TextInput.shown) { downs.clear(); cancelLong(); return true }
         val top = stage.top ?: return super.dispatchKeyEvent(ev)
         val code = ev.keyCode; stage.keyAt = ev.eventTime
         // 每个键第一次按下时记一笔，用来确认遥控器上哪些键能传到应用；正在打字时不记
