@@ -66,4 +66,4 @@ echo "sdk.dir=$HOME/Library/Android/sdk" > local.properties
 
 组件的许可全文在 `app/src/main/assets/licenses/`。
 
-同一台投影仪上的另外两个应用：[展卷](https://github.com/txk46/zhanjuan-pdf-reader)（PDF）、[对白](https://github.com/txk46/duibai-video-player)（视频）。
+同一台投影仪上的另外四个应用：[展卷](https://github.com/txk46/zhanjuan-pdf-reader)（PDF）、[对白](https://github.com/txk46/duibai-video-player)（视频）、[余音](https://github.com/txk46/yuyin-music-player)（音乐）、[抽屉](https://github.com/txk46/chouti-file-manager)（文件管理）。
